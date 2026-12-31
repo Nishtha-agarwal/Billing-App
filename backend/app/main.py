@@ -20,17 +20,6 @@ Base.metadata.create_all(bind=engine)
 add_missing_invoice_columns(engine)
 
 # Filled in only when no shop details have been saved yet. Change them under Shop Details.
-DEFAULT_SHOP = {
-    "header_line": "JAI BALA JI", "name": "DAL MILL",
-    "address": "GORAKHPUR-273209 - UTTAR PRADESH",
-    "gstin": "", "fssai": "", "phone": "",
-    "bank_name": "", "account_number": "", "ifsc": "",
-    "terms": "1.All disputes are subject to Gorakhpur Jurisdiction",
-}
-with SessionLocal() as session:
-    if not session.get(models.ShopSettings, 1):
-        session.add(models.ShopSettings(id=1, details=schemas.ShopIn(**DEFAULT_SHOP).model_dump()))
-        session.commit()
 
 app = FastAPI(title="Shop Billing API", version="1.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
