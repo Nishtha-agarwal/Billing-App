@@ -1,4 +1,4 @@
-# Mahabir Dal Mill Billing
+# Billing App
 
 A billing app for one shop. It saves each bill to a database and prints it in the mill's invoice layout.
 
