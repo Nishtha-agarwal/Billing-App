@@ -21,11 +21,11 @@ add_missing_invoice_columns(engine)
 
 # Filled in only when no shop details have been saved yet. Change them under Shop Details.
 DEFAULT_SHOP = {
-    "header_line": "JAI BALA JI", "name": "MAHABIR DAL MILL",
-    "address": "SAHAJANWA - GORAKHPUR-273209 - UTTAR PRADESH",
-    "gstin": "09AFOPA9486M1ZK", "fssai": "22723275000081", "phone": "9451958721",
-    "bank_name": "Union Bank of India", "account_number": "182031100000089", "ifsc": "UBIN0818208",
-    "terms": "1.All disputes are subject to Gorakhpur Jurisdiction\n2.E & OE",
+    "header_line": "JAI BALA JI", "name": "DAL MILL",
+    "address": "GORAKHPUR-273209 - UTTAR PRADESH",
+    "gstin": "", "fssai": "", "phone": "",
+    "bank_name": "", "account_number": "", "ifsc": ""
+    "terms": "1.All disputes are subject to Gorakhpur Jurisdiction",
 }
 with SessionLocal() as session:
     if not session.get(models.ShopSettings, 1):
