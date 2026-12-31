@@ -24,7 +24,7 @@ DEFAULT_SHOP = {
     "header_line": "JAI BALA JI", "name": "DAL MILL",
     "address": "GORAKHPUR-273209 - UTTAR PRADESH",
     "gstin": "", "fssai": "", "phone": "",
-    "bank_name": "", "account_number": "", "ifsc": ""
+    "bank_name": "", "account_number": "", "ifsc": "",
     "terms": "1.All disputes are subject to Gorakhpur Jurisdiction",
 }
 with SessionLocal() as session:
