@@ -19,8 +19,6 @@ from . import models, schemas
 Base.metadata.create_all(bind=engine)
 add_missing_invoice_columns(engine)
 
-# Filled in only when no shop details have been saved yet. Change them under Shop Details.
-
 app = FastAPI(title="Shop Billing API", version="1.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
@@ -195,3 +193,4 @@ def frontend():
     if not (DIST / "index.html").exists():
         return {"message": "Run the Vite frontend or build it with npm run build."}
     return FileResponse(DIST / "index.html")
+
