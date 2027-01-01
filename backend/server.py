@@ -2,7 +2,9 @@ from pathlib import Path
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi import HTTPException
+from fastapi import FastAPI
 
+app = FastAPI()
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 
