@@ -1,23 +1,35 @@
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
 from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi import HTTPException
 
-BASE_DIR = Path(__file__).resolve().parent
-FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 
 if FRONTEND_DIST.exists():
 
-    app.mount(
-        "/assets",
-        StaticFiles(directory=FRONTEND_DIST / "assets"),
-        name="assets"
-    )
+    assets_dir = FRONTEND_DIST / "assets"
+
+    if assets_dir.exists():
+        app.mount(
+            "/assets",
+            StaticFiles(directory=str(assets_dir)),
+            name="assets"
+        )
+
+    @app.get("/")
+    async def serve_home():
+        return FileResponse(FRONTEND_DIST / "index.html")
 
     @app.get("/{full_path:path}")
     async def serve_frontend(full_path: str):
-        file_path = FRONTEND_DIST / full_path
 
-        if file_path.is_file():
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404)
+
+        file_path = (FRONTEND_DIST / full_path).resolve()
+
+        if file_path.is_file() and FRONTEND_DIST.resolve() in file_path.parents:
             return FileResponse(file_path)
 
         return FileResponse(FRONTEND_DIST / "index.html")
